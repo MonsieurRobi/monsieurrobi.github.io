@@ -18,5 +18,11 @@ permalink: /:categories/:year/:month/:day/:title
 
 # Build settings
 markdown: kramdown
-exclude: ["README.md"]
+exclude:
+  - README.md
+  # Affiches et flyers à imprimer : gardés dans le dépôt, pas publiés
+  - "affiche_*.html"
+  - "flyer_*.html"
+  - photo_recto.jpg
+  - photo_verso.jpg
 future: true
