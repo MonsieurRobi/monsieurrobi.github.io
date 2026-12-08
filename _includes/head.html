@@ -8,9 +8,6 @@
 
   {% assign propale = site.data.propositions[page.propale] %}
   {% if propale.design %}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
   <style>
     :root {
 {% for color in propale.design.colors %}      --color-{{ color[0] | replace: '_', '-' }}: {{ color[1] }};
