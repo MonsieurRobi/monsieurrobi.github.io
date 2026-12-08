@@ -1,0 +1,10 @@
+<li class="livre-dor__retour">
+  <figure>
+    <blockquote class="livre-dor__texte">
+      {{ include.retour.texte | markdownify }}
+    </blockquote>
+    {% if include.retour.signature %}
+    <figcaption class="livre-dor__signature">{{ include.retour.signature }}</figcaption>
+    {% endif %}
+  </figure>
+</li>

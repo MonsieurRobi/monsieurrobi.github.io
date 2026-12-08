@@ -1,0 +1,37 @@
+{% comment %}
+  Livre d'or : retours du public, lus dans _data/livre_dor/<page.propale>.yml.
+  Paramètre : prefixe = préfixe des classes de la page (olympia, kismar, conf),
+  pour reprendre sa mise en page (section, largeur, petit titre).
+  La section n'apparaît pas s'il n'y a aucun retour.
+{% endcomment %}
+{% assign retours = site.data.livre_dor[page.propale] %}
+{% if retours and retours.size > 0 %}
+{% assign prefixe = include.prefixe %}
+{% assign premiers = 6 %}
+<section class="{{ prefixe }}-section livre-dor" aria-labelledby="livre-dor-titre">
+  <div class="{{ prefixe }}-inner">
+    <h2 class="{{ prefixe }}-label livre-dor__titre" id="livre-dor-titre">Livre d'or</h2>
+
+    <ul class="livre-dor__liste">
+      {% for retour in retours limit: premiers %}
+      {% include sections/livre-dor-retour.html retour=retour %}
+      {% endfor %}
+    </ul>
+
+    {% if retours.size > premiers %}
+    {% assign autres = retours.size | minus: premiers %}
+    <details class="livre-dor__suite">
+      <summary>
+        <span class="livre-dor__ouvrir">Lire {% if autres == 1 %}l'autre retour{% else %}les {{ autres }} autres retours{% endif %}</span>
+        <span class="livre-dor__fermer">Masquer les autres retours</span>
+      </summary>
+      <ul class="livre-dor__liste">
+        {% for retour in retours offset: premiers %}
+        {% include sections/livre-dor-retour.html retour=retour %}
+        {% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
